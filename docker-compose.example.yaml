@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  # Сервис с вашим скриптом
+  script:
+    build:
+      context: .
+      dockerfile: Dockerfile.compose-example
+    depends_on:
+      - redis
+
+  # Сервис Redis
+  redis:
+    image: redis:alpine
